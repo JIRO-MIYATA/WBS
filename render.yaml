@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: bulletin-board-migration
+    env: node
+    plan: free
+    region: singapore # Choose a region close to Japan
+    buildCommand: "npm install --prefix server && npm install --prefix client && npm run build --prefix client"
+    startCommand: "npm run start --prefix server"
+    envVars:
+      - key: NODE_VERSION
+        value: ~20.0.0
+      - key: AUTH_USERNAME
+        generateValue: true # Or prompt user to set it
+      - key: AUTH_PASSWORD
+        generateValue: true # Or prompt user to set it
+    disk:
+      name: sqlite-data
+      mountPath: /opt/render/project/src/server/data
+      sizeGB: 1
